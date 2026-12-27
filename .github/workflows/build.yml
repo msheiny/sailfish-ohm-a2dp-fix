@@ -1,12 +1,10 @@
-# Build the RPM on pull requests, on "v" tags and on demand.
+# Build the RPM on "v" tags and on demand.
 # A "v" tag also publishes it as a GitHub release.
-# Pushes to main do not build: a tag pushed with main would build twice.
 name: build
 
 on:
   push:
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 permissions:

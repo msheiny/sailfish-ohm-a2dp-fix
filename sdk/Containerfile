@@ -1,0 +1,7 @@
+FROM localhost/sfos-sdk-raw:5.1.0.11
+RUN groupadd -g 1000 mersdk && useradd -m -u 1000 -g 1000 -s /bin/bash mersdk \
+ && echo 'mersdk ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/sdk && chmod 0440 /etc/sudoers.d/sdk \
+ && (systemd-machine-id-setup || true)
+USER mersdk
+WORKDIR /home/mersdk
+CMD ["/bin/bash","-l"]
